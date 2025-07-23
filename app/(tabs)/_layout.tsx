@@ -15,7 +15,7 @@ export default function TabLayout() {
           },
           tabBarShowLabel: false,
           tabBarActiveTintColor: "#392DE9", // cor do ícone quando ativo
-          tabBarInactiveTintColor: "#000", // cor do ícone quando inativo
+          tabBarInactiveTintColor: "#b3b3b3", // cor do ícone quando inativo
           headerTintColor: '#fff', // cor do texto no cabeçalho
           tabBarIcon: ({ size, color }) => {
             return <Entypo name="home" size={size} color={color} />
@@ -31,7 +31,7 @@ export default function TabLayout() {
           },
           tabBarShowLabel: false,
           tabBarActiveTintColor: "#392DE9", // cor do ícone quando ativo
-          tabBarInactiveTintColor: "#000", // cor do ícone quando inativo
+          tabBarInactiveTintColor: "#b3b3b3", // cor do ícone quando inativo
           headerTintColor: '#fff', // cor do texto no cabeçalho
           tabBarIcon: ({ size, color }) => {
             return <Entypo name="lock" size={size} color={color} />

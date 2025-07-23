@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { Text, StyleSheet, Pressable, TouchableOpacity } from 'react-native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { View, Text, StyleSheet, Pressable, TouchableOpacity, ToastAndroid } from 'react-native';
+import { MaterialCommunityIcons, Feather } from '@expo/vector-icons';
+import * as Clipboard from 'expo-clipboard';
 
 type PasswordItemProps = {
   data: string;
@@ -10,19 +11,30 @@ type PasswordItemProps = {
 export function PasswordItem({ data, removePassword }: PasswordItemProps) {
   const [showPassword, setShowPassword] = useState(false);
 
+  const copyToClipboard = async () => {
+    await Clipboard.setStringAsync(data);
+    ToastAndroid.show("Senha copiada!", ToastAndroid.SHORT);
+  };
+
   return (
     <Pressable onLongPress={removePassword} style={meuEstilo.container}>
       <Text style={meuEstilo.text}>
         {showPassword ? data : '•'.repeat(data.length)}
       </Text>
 
-      <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-        <MaterialCommunityIcons
-          name={showPassword ? 'eye-off' : 'eye'}
-          size={24}
-          color="#FFF"
-        />
-      </TouchableOpacity>
+      <View style={meuEstilo.actions}>
+        <TouchableOpacity onPress={copyToClipboard} style={meuEstilo.iconButton}>
+          <Feather name="copy" size={22} color="#FFF" />
+        </TouchableOpacity>
+
+        <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={meuEstilo.iconButton}>
+          <MaterialCommunityIcons
+            name={showPassword ? 'eye-off' : 'eye'}
+            size={24}
+            color="#FFF"
+          />
+        </TouchableOpacity>
+      </View>
     </Pressable>
   );
 }
@@ -41,5 +53,13 @@ const meuEstilo = StyleSheet.create({
   text: {
     color: "#FFF",
     fontSize: 16
+  },
+  actions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12
+  },
+  iconButton: {
+    padding: 4
   }
 });
