@@ -24,9 +24,8 @@ export default function TabOneScreen() {
 
   return (
     <View style={styles.container}>
-      <Image
-        source={require("@/assets/images/logo.svg")}
-      />
+      <Image source={require('@/assets/images/logo.png')} style={{ width: 200, height: 200 }} />
+
       <Text style={styles.title}>{passLength} caracteres</Text>
       <Slider
         style={{ width: 200, height: 40 }}
