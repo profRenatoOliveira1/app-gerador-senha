@@ -13,6 +13,7 @@ export default function TabLayout() {
           headerStyle: {
             backgroundColor: '#392DE9', // cor desejada
           },
+          tabBarShowLabel: false,
           tabBarActiveTintColor: "#392DE9", // cor do ícone quando ativo
           tabBarInactiveTintColor: "#000", // cor do ícone quando inativo
           headerTintColor: '#fff', // cor do texto no cabeçalho
@@ -28,6 +29,7 @@ export default function TabLayout() {
           headerStyle: {
             backgroundColor: '#392DE9',
           },
+          tabBarShowLabel: false,
           tabBarActiveTintColor: "#392DE9", // cor do ícone quando ativo
           tabBarInactiveTintColor: "#000", // cor do ícone quando inativo
           headerTintColor: '#fff', // cor do texto no cabeçalho
